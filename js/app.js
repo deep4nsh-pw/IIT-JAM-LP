@@ -609,6 +609,26 @@
     renderFaculty();
     initAutoSlidingRow(document.getElementById('faculty-slider-wrap'), 44, 340);
 
+    // Home Result Photo Crossfade
+    const homeResBg = document.getElementById('home-result-photo-bg');
+    if (homeResBg && Array.isArray(DATA.resultPhotos) && DATA.resultPhotos.length) {
+      let resPhotoIdx = 0;
+      homeResBg.innerHTML = DATA.resultPhotos
+        .map(
+          (p, i) =>
+            `<img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 0.7s ease;opacity:${i === 0 ? 1 : 0};" />`
+        )
+        .join('');
+      const imgs = homeResBg.querySelectorAll('img');
+      if (imgs.length > 1) {
+        setInterval(() => {
+          imgs[resPhotoIdx].style.opacity = '0';
+          resPhotoIdx = (resPhotoIdx + 1) % imgs.length;
+          imgs[resPhotoIdx].style.opacity = '1';
+        }, 3500);
+      }
+    }
+
     // Home Toppers Mini Grid
     const toppersStrip = document.getElementById('home-toppers-strip');
     if (toppersStrip) {
@@ -649,6 +669,13 @@
   }
 
   function initResultsPage() {
+    const resGallery = document.getElementById('results-photo-gallery');
+    if (resGallery && Array.isArray(DATA.resultPhotos)) {
+      resGallery.innerHTML = DATA.resultPhotos
+        .map((p) => `<div class="results-photo-card"><img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async" /></div>`)
+        .join('');
+    }
+
     const rankTrack = document.getElementById('rankers-slider-track');
     if (rankTrack) {
       rankTrack.innerHTML = DATA.rankers

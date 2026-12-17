@@ -5,6 +5,11 @@ window.PW_JAM_DATA = {
     ios: 'https://apps.apple.com/in/app/pw-indias-learning-platform/id1641443555',
     web: 'https://www.pw.live/iit-jam/batches',
   },
+  resultPhotos: [
+    { src: 'assets/results/dsc09017.jpg', alt: 'PW IIT JAM Saakaar Toppers Celebration 1' },
+    { src: 'assets/results/dsc09231.jpg', alt: 'PW IIT JAM Saakaar Toppers Celebration 2' },
+    { src: 'assets/results/dsc09283.jpg', alt: 'PW IIT JAM Saakaar Toppers Celebration 3' },
+  ],
   batches: [
     { id: 'saakaar-cy-2028', name: 'Saakaar 2028 Chemistry', url: 'https://physicswallah.onelink.me/ZAZB/5r7imxy4', tag: 'Chemistry' },
     { id: 'saakaar-ph-2028', name: 'Saakaar 2028 Physics', url: 'https://physicswallah.onelink.me/ZAZB/6rbqbbyp', tag: 'Physics' },
