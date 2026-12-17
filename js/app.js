@@ -89,7 +89,7 @@
       let dismissed = false;
       try { dismissed = sessionStorage.getItem(KEY) === '1'; } catch {}
       if (!dismissed) window.setTimeout(() => popup.classList.add('open'), 20000);
-      initCounselingForm('popup-counseling-form', closePopup);
+      initCounselingForm(popup.querySelector('form'), closePopup);
     }
   }
 
@@ -140,9 +140,21 @@
     requestAnimationFrame(tick);
   }
 
-  function initCounselingForm(formId, onDone) {
-    const form = document.getElementById(formId);
-    if (!form) return;
+  function initCounselingForm(formTarget, onDone) {
+    const forms =
+      typeof formTarget === 'string'
+        ? Array.from(document.querySelectorAll(`form#${formTarget}`))
+        : formTarget
+          ? [formTarget]
+          : [];
+    forms.forEach((form) => {
+      if (!form || form.dataset.counselingInit === '1') return;
+      form.dataset.counselingInit = '1';
+      bindSingleCounselingForm(form, onDone);
+    });
+  }
+
+  function bindSingleCounselingForm(form, onDone) {
     const nameInput = form.querySelector('[data-field="name"]');
     const phoneInput = form.querySelector('[data-field="phone"]');
     const phoneHint = form.querySelector('[data-field="phone-hint"]');
@@ -633,7 +645,7 @@
         .join('');
     }
 
-    initCounselingForm('footer-counseling-form');
+    initCounselingForm('iit-jam-counseling-form');
   }
 
   function initResultsPage() {
@@ -840,6 +852,6 @@
     else if (page === 'results') initResultsPage();
     else if (page === 'playlists') initPlaylistsPage();
     else if (page === 'faqs') initFaqsPage();
-    else if (page === 'start') initCounselingForm('start-counseling-form');
+    else if (page === 'start') initCounselingForm('iit-jam-counseling-form');
   });
 })();

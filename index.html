@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>PW IIT JAM Wallah — Saakaar 2028, Free Lectures &amp; AIR 1 Results | Physics Wallah</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217a16" />
-    <link rel="apple-touch-icon" href="assets/favicon.png?v=20261217a16" />
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217a17" />
+    <link rel="apple-touch-icon" href="assets/favicon.png?v=20261217a17" />
     <meta name="theme-color" content="#0f766e" />
     <link rel="preload" as="image" href="assets/alakh-pandey-hero.png" />
     <meta name="description" content="Prepare for IIT JAM 2027 &amp; 2028 across Physics, Chemistry, Mathematics &amp; Biotechnology with PW IIT JAM Wallah. Explore Saakaar 2028 batches, free lectures, DPPs, and AIR 1 results." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/styles.css?v=20261217a16" />
+    <link rel="stylesheet" href="css/styles.css?v=20261217a17" />
   </head>
   <body data-page="home">
     <div class="app-shell">
@@ -103,51 +103,67 @@
           </div>
         </section>
 
-        <!-- STUDENT-POV: IIT JAM TARGET SCORE & INSTITUTE ESTIMATOR -->
-        <section class="container" style="padding-top:2rem;">
-          <div class="jam-estimator-card">
-            <div class="jam-est-grid">
-              <div>
-                <span class="font-mono-tech" style="display:inline-block;background:#0f766e;color:#ffffff;padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:700;letter-spacing:0.06em;">B.SC. STUDENT PLANNER · MCQ · MSQ · NAT</span>
-                <h2 class="font-display" style="margin:0.65rem 0 0;font-size:1.5rem;font-weight:700;color:#111111;">Check Your IIT JAM Target Score &amp; Rank</h2>
-                <p style="margin:0.45rem 0 0;font-size:13.5px;color:#52525b;line-height:1.55;">
-                  Pick your subject, dream IIT/IISc target, and B.Sc. year to see the marks out of 100 you should aim for—plus the exact Saakaar track built for your timeline.
-                </p>
-                <div class="jam-pattern-strip">
-                  <span class="jam-pattern-pill"><strong>SEC A · 30 MCQ</strong> 50 Marks</span>
-                  <span class="jam-pattern-pill"><strong>SEC B · 10 MSQ</strong> 20 Marks · 0 -ve</span>
-                  <span class="jam-pattern-pill"><strong>SEC C · 20 NAT</strong> 30 Marks · 0 -ve</span>
-                </div>
-                <div style="margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;">
-                  <div>
-                    <label for="est-stream" class="form-label">Your Stream</label>
-                    <select id="est-stream" class="form-select">
-                      <option value="PH">Physics (PH)</option>
-                      <option value="CY">Chemistry (CY)</option>
-                      <option value="MA">Mathematics (MA)</option>
-                      <option value="BT">Biotechnology (BT)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="est-goal" class="form-label">Target Institute</label>
-                    <select id="est-goal" class="form-select">
-                      <option value="iisc">IISc Bengaluru / IIT Bombay</option>
-                      <option value="top4">IIT Delhi / Madras / Kanpur</option>
-                      <option value="oldiit">IIT KGP / Roorkee / Guwahati</option>
-                      <option value="nit">Top NITs (CCMN Counselling)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="est-stage" class="form-label">Current B.Sc. Year</label>
-                    <select id="est-stage" class="form-select">
-                      <option value="saakaar">Final Year / Dropper</option>
-                      <option value="foundation">1st / 2nd Year B.Sc.</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div id="jam-est-output" class="jam-est-output"></div>
+        <!-- COUNSELING FORM (Right after Hero) -->
+        <section class="border-top bg-engineering-grid">
+          <div class="container section-pad two-col-grid" style="align-items:center;">
+            <div>
+              <span class="font-mono-tech" style="display:inline-block;background:#0f766e;color:#ffffff;padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:700;letter-spacing:0.06em;">1-ON-1 MENTORSHIP · ZERO SPAM</span>
+              <h2 class="font-display" style="margin:0.65rem 0 0;font-size:2rem;font-weight:700;">Need a Personalized IIT JAM Roadmap?</h2>
+              <p style="margin-top:0.75rem;color:#52525b;font-size:15px;line-height:1.6;">
+                Get free 1-on-1 counseling for Saakaar 2028, Saakaar PRO &amp; Saakaar Foundation batches across Physics, Chemistry, Mathematics &amp; Biotechnology.
+              </p>
+              <ul style="margin:1.25rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.65rem;font-size:14px;color:#3f3f46;">
+                <li><span style="color:#0f766e;">●</span> Match your B.Sc. year to Saakaar 2028 or 2-year Foundation</li>
+                <li><span style="color:#0f766e;">●</span> 1-on-1 mentor call within 24 hours — zero spam</li>
+              </ul>
             </div>
+
+            <form id="iit-jam-counseling-form" class="form-card">
+              <div data-form-body style="display:flex;flex-direction:column;gap:1.1rem;">
+                <div>
+                  <h2 class="font-display" style="margin:0;font-size:1.5rem;font-weight:700;">Book Free IIT JAM Counseling</h2>
+                  <p style="margin:4px 0 0;font-size:12px;color:#52525b;">Takes 20 seconds. Zero spam.</p>
+                </div>
+                <div>
+                  <label for="footer-name" class="form-label">Full Name</label>
+                  <input id="footer-name" name="name" type="text" required data-field="name" class="form-input" placeholder="e.g. Aarav Mishra" />
+                </div>
+                <div>
+                  <label for="footer-phone" class="form-label">WhatsApp / Phone Number (10 Digits)</label>
+                  <input id="footer-phone" name="phone" type="tel" inputmode="numeric" required data-field="phone" class="form-input font-mono-tech" placeholder="9876543210" />
+                  <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;">
+                    <span data-field="phone-hint" style="color:#71717a;">Enter 10 digits only (no leading 0 or +91).</span>
+                    <span data-field="phone-count" class="font-mono-tech" style="color:#71717a;">0/10</span>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;">
+                  <div>
+                    <label for="footer-subject" class="form-label">Subject Stream</label>
+                    <select id="footer-subject" name="subject" data-field="subject" class="form-select">
+                      <option value="Physics (PH)">Physics (PH)</option>
+                      <option value="Chemistry (CY)">Chemistry (CY)</option>
+                      <option value="Mathematics (MA)">Mathematics (MA)</option>
+                      <option value="Biotechnology (BT)">Biotechnology (BT)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="lead-year" class="form-label">Target Exam Year</label>
+                    <select id="lead-year" name="year" data-field="year" class="form-select">
+                      <option value="2028" selected>IIT JAM 2028</option>
+                      <option value="2027">IIT JAM 2027</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Get Free IIT JAM 2028 Roadmap →</button>
+              </div>
+              <div data-form-success style="display:none;text-align:center;padding-block:2rem;">
+                <h3 class="font-display" style="margin:0;font-size:1.5rem;">Counseling Slot Reserved!</h3>
+                <p style="margin-top:0.5rem;font-size:14px;color:#52525b;">
+                  Thank you, <strong data-success-name style="color:#111111;"></strong>. Our PW IIT JAM <span data-success-subject></span> team will call <span data-success-phone class="font-mono-tech" style="color:#111111;"></span>.
+                </p>
+                <button type="button" data-form-reset class="btn btn-secondary btn-sm" style="margin-top:1.25rem;">Submit Another</button>
+              </div>
+            </form>
           </div>
         </section>
 
@@ -241,69 +257,6 @@
             </div>
           </div>
         </section>
-
-        <!-- COUNSELING FORM -->
-        <section class="border-top bg-engineering-grid">
-          <div class="container section-pad two-col-grid" style="align-items:center;">
-            <div>
-              <h2 class="font-display" style="margin:0;font-size:2rem;font-weight:700;">Need a Personalized IIT JAM Roadmap?</h2>
-              <p style="margin-top:0.75rem;color:#52525b;font-size:15px;line-height:1.6;">
-                Get free 1-on-1 counseling for Saakaar 2028, Saakaar PRO &amp; Saakaar Foundation batches across Physics, Chemistry, Mathematics &amp; Biotechnology.
-              </p>
-              <ul style="margin:1.5rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.65rem;font-size:14px;color:#3f3f46;">
-                <li><span style="color:#0f766e;">●</span> Match your B.Sc. year to Saakaar 2028 or 2-year Foundation</li>
-                <li><span style="color:#0f766e;">●</span> 1-on-1 mentor call within 24 hours — zero spam</li>
-              </ul>
-            </div>
-
-            <form id="footer-counseling-form" class="form-card">
-              <div data-form-body style="display:flex;flex-direction:column;gap:1.1rem;">
-                <div>
-                  <h2 class="font-display" style="margin:0;font-size:1.5rem;font-weight:700;">Book Free IIT JAM Counseling</h2>
-                  <p style="margin:4px 0 0;font-size:12px;color:#52525b;">Takes 20 seconds. Zero spam.</p>
-                </div>
-                <div>
-                  <label for="footer-name" class="form-label">Full Name</label>
-                  <input id="footer-name" name="name" type="text" required data-field="name" class="form-input" placeholder="e.g. Aarav Mishra" />
-                </div>
-                <div>
-                  <label for="footer-phone" class="form-label">WhatsApp / Phone Number (10 Digits)</label>
-                  <input id="footer-phone" name="phone" type="tel" inputmode="numeric" required data-field="phone" class="form-input font-mono-tech" placeholder="9876543210" />
-                  <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;">
-                    <span data-field="phone-hint" style="color:#71717a;">Enter 10 digits only (no leading 0 or +91).</span>
-                    <span data-field="phone-count" class="font-mono-tech" style="color:#71717a;">0/10</span>
-                  </div>
-                </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;">
-                  <div>
-                    <label for="footer-subject" class="form-label">Subject Stream</label>
-                    <select id="footer-subject" name="subject" data-field="subject" class="form-select">
-                      <option value="Physics (PH)">Physics (PH)</option>
-                      <option value="Chemistry (CY)">Chemistry (CY)</option>
-                      <option value="Mathematics (MA)">Mathematics (MA)</option>
-                      <option value="Biotechnology (BT)">Biotechnology (BT)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="lead-year" class="form-label">Target Exam Year</label>
-                    <select id="lead-year" name="year" data-field="year" class="form-select">
-                      <option value="2028" selected>IIT JAM 2028</option>
-                      <option value="2027">IIT JAM 2027</option>
-                    </select>
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width:100%;">Get Free IIT JAM 2028 Roadmap →</button>
-              </div>
-              <div data-form-success style="display:none;text-align:center;padding-block:2rem;">
-                <h3 class="font-display" style="margin:0;font-size:1.5rem;">Counseling Slot Reserved!</h3>
-                <p style="margin-top:0.5rem;font-size:14px;color:#52525b;">
-                  Thank you, <strong data-success-name style="color:#111111;"></strong>. Our PW IIT JAM <span data-success-subject></span> team will call <span data-success-phone class="font-mono-tech" style="color:#111111;"></span>.
-                </p>
-                <button type="button" data-form-reset class="btn btn-secondary btn-sm" style="margin-top:1.25rem;">Submit Another</button>
-              </div>
-            </form>
-          </div>
-        </section>
       </main>
 
       <footer class="footer">
@@ -384,7 +337,7 @@
     <div id="lead-popup-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lead-popup-title">
       <div class="modal-card">
         <button type="button" id="lead-popup-close" aria-label="Close" style="position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9999px;border:1px solid #e4e4e7;background:#f8f9fa;color:#52525b;">✕</button>
-        <form id="popup-counseling-form">
+        <form id="iit-jam-counseling-form">
           <div data-form-body style="display:flex;flex-direction:column;gap:0.85rem;">
             <div>
               <h3 id="lead-popup-title" class="font-display" style="margin:0;font-size:1.35rem;font-weight:700;">Get Your Free IIT JAM Roadmap</h3>
@@ -433,7 +386,7 @@
       </div>
     </div>
 
-    <script src="js/data.js?v=20261217a16" defer></script>
-    <script src="js/app.js?v=20261217a16" defer></script>
+    <script src="js/data.js?v=20261217a17" defer></script>
+    <script src="js/app.js?v=20261217a17" defer></script>
   </body>
 </html>
