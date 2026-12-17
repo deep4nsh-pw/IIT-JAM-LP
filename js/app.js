@@ -697,7 +697,8 @@
       initAutoSlidingRow(document.getElementById('rankers-slider-wrap'), 38, 260);
     }
 
-    let activeVid = DATA.officialVideos[0];
+    const resVideos = Array.isArray(DATA.resultVideos) && DATA.resultVideos.length ? DATA.resultVideos : DATA.officialVideos;
+    let activeVid = resVideos[0];
     const playerIframe = document.getElementById('results-video-iframe');
     const playerTitle = document.getElementById('results-video-title');
     const playerDesc = document.getElementById('results-video-desc');
@@ -712,7 +713,7 @@
         playerMeta.innerHTML = `${activeVid.channelName} · ${activeVid.tag} · <a href="https://www.youtube.com/watch?v=${activeVid.youtubeVideoId}" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;text-decoration:underline;">Watch on YouTube ↗</a>`;
       }
       if (vidGrid) {
-        vidGrid.innerHTML = DATA.officialVideos
+        vidGrid.innerHTML = resVideos
           .map(
             (v) => `
           <button type="button" data-res-vid="${v.id}" style="width:min(78vw,255px);flex-shrink:0;text-align:left;overflow:hidden;border-radius:1rem;border:1.5px solid ${v.id === activeVid.id ? '#0f766e' : '#e4e4e7'};background:#ffffff;padding:0;color:#111111;display:flex;flex-direction:column;justify-content:space-between;">
@@ -728,7 +729,7 @@
           .join('');
         vidGrid.querySelectorAll('[data-res-vid]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            activeVid = DATA.officialVideos.find((x) => x.id === btn.getAttribute('data-res-vid')) || activeVid;
+            activeVid = resVideos.find((x) => x.id === btn.getAttribute('data-res-vid')) || activeVid;
             renderVideos();
           });
         });
