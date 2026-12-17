@@ -1561,6 +1561,29 @@ main {
 }
 
 @media (max-width: 639px) {
+  .brand-logo-img {
+    height: 2.25rem;
+    max-width: 170px;
+  }
+
+  .jam-hero-chip {
+    font-size: 0.64rem;
+    padding: 0.28rem 0.68rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.65rem;
+  }
+
+  .jam-pattern-strip {
+    gap: 0.4rem;
+  }
+
+  .jam-pattern-pill {
+    font-size: 0.7rem;
+    padding: 0.26rem 0.55rem;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
   .hero-section {
     padding-top: 0.75rem;
     padding-bottom: 0;
@@ -1639,6 +1662,27 @@ main {
     gap: 0.5rem;
   }
 
+  .slider-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.05rem;
+  }
+
+  .playlists-grid.slider-track {
+    gap: 0.85rem;
+  }
+
+  .channel-row {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .form-input,
+  .form-select {
+    font-size: 16px;
+  }
+
   .footer {
     padding-bottom: 4.75rem;
   }
@@ -1653,9 +1697,21 @@ main {
     align-items: flex-start;
   }
 
+  .faculty-acc-item {
+    flex: 0 0 148px;
+    min-width: 148px;
+    height: 260px;
+  }
+
   .faculty-acc-item.active {
+    flex: 0 0 min(88vw, 350px);
+    min-width: min(88vw, 350px);
     height: auto;
-    min-height: 275px;
+    min-height: 260px;
+  }
+
+  .faculty-acc-dots {
+    gap: 0.35rem;
   }
 
   .faculty-acc-item.active .faculty-acc-expanded {
