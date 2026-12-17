@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free IIT JAM Counseling | PW IIT JAM Wallah</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=20261217a9" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css?v=20261217a9" />
+  </head>
+  <body data-page="start">
+    <div class="app-shell">
+      <header class="navbar">
+        <div class="container navbar-inner">
+          <a href="index.html" class="brand-logo" aria-label="PW IIT JAM Home"><img src="assets/pw-iit-jam-logo.png" alt="PW IIT JAM" class="brand-logo-img" /></a>
+          <nav class="nav-links"><a href="index.html" class="nav-link" data-nav-page="home">Home</a><a href="playlists.html" class="nav-link" data-nav-page="playlists">Learn</a><a href="results.html" class="nav-link" data-nav-page="results">Results</a><a href="faqs.html" class="nav-link" data-nav-page="faqs">FAQs</a></nav>
+          <div class="nav-actions"><a href="https://www.pw.live/iit-jam/batches" target="_blank" rel="noopener noreferrer" data-pw-app-link class="btn btn-gold btn-sm">Download PW App</a><a href="start.html" class="btn btn-primary btn-sm">Free IIT JAM Counseling ↗</a></div>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+        </div>
+        <div id="mobile-drawer" class="mobile-drawer"><a href="index.html" class="nav-link" data-nav-page="home">Home</a><a href="playlists.html" class="nav-link" data-nav-page="playlists">Learn</a><a href="results.html" class="nav-link" data-nav-page="results">Results</a><a href="faqs.html" class="nav-link" data-nav-page="faqs">FAQs</a><a href="start.html" class="btn btn-primary">Free IIT JAM Counseling ↗</a></div>
+      </header>
+      <main class="container section-pad" style="max-width:56rem;">
+        <div class="two-col-grid" style="align-items:center;">
+          <div>
+            <h1 class="hero-h1" style="font-size:clamp(1.85rem,4vw,2.65rem);">Book Free <span class="hero-highlight">IIT JAM</span> Roadmap</h1>
+            <p style="margin-top:0.85rem;color:#52525b;font-size:15px;line-height:1.6;">1-on-1 counseling for Saakaar 2028, Saakaar PRO &amp; Foundation batches across Physics, Chemistry, Mathematics &amp; Biotechnology.</p>
+          </div>
+          <form id="start-counseling-form" class="form-card">
+            <div data-form-body style="display:flex;flex-direction:column;gap:1rem;">
+              <div><label for="start-name" class="form-label">Full Name</label><input id="start-name" name="name" type="text" required data-field="name" class="form-input" placeholder="e.g. Aarav Mishra" /></div>
+              <div><label for="start-phone" class="form-label">WhatsApp / Phone Number (10 Digits)</label><input id="start-phone" name="phone" type="tel" inputmode="numeric" required data-field="phone" class="form-input font-mono-tech" placeholder="9876543210" /><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;"><span data-field="phone-hint" style="color:#71717a;">Enter 10 digits only (no leading 0 or +91).</span><span data-field="phone-count" class="font-mono-tech" style="color:#71717a;">0/10</span></div></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;">
+                <div><label for="start-subject" class="form-label">Subject Stream</label><select id="start-subject" name="subject" data-field="subject" class="form-select"><option value="Physics (PH)">Physics (PH)</option><option value="Chemistry (CY)">Chemistry (CY)</option><option value="Mathematics (MA)">Mathematics (MA)</option><option value="Biotechnology (BT)">Biotechnology (BT)</option></select></div>
+                <div><label for="start-year" class="form-label">Target Exam Year</label><select id="start-year" name="year" data-field="year" class="form-select"><option value="2028" selected>IIT JAM 2028</option><option value="2027">IIT JAM 2027</option></select></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Get Free IIT JAM 2028 Roadmap →</button>
+            </div>
+            <div data-form-success style="display:none;text-align:center;padding-block:2rem;"><h3 class="font-display" style="margin:0;font-size:1.5rem;">Counseling Slot Reserved!</h3><p style="margin-top:0.5rem;font-size:14px;color:#52525b;">Thank you, <strong data-success-name style="color:#111111;"></strong>. Our PW IIT JAM <span data-success-subject></span> team will call <span data-success-phone class="font-mono-tech" style="color:#111111;"></span>.</p><button type="button" data-form-reset class="btn btn-secondary btn-sm" style="margin-top:1.25rem;">Submit Another</button></div>
+          </form>
+        </div>
+      </main>
+      <footer class="footer"><div class="container" style="padding-block:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:12px;"><p style="margin:0;">© <span id="footer-year">2026</span> PW IIT JAM Wallah · Physics Wallah.</p><div><a href="https://www.pw.live/iit-jam/batches" target="_blank" rel="noopener noreferrer">PW IIT JAM Batches</a></div></div></footer>
+      <nav class="mobile-bottom-nav" aria-label="Mobile navigation"><a href="index.html" class="mobile-bottom-item" data-nav-page="home"><span>Home</span></a><a href="playlists.html" class="mobile-bottom-item" data-nav-page="playlists"><span>Learn</span></a><a href="results.html" class="mobile-bottom-item" data-nav-page="results"><span>Results</span></a><a href="faqs.html" class="mobile-bottom-item" data-nav-page="faqs"><span>FAQs</span></a><a href="start.html" class="mobile-bottom-item" data-nav-page="start"><span>Roadmap</span></a></nav>
+    </div>
+    <script src="js/data.js?v=20261217a9" defer></script>
+    <script src="js/app.js?v=20261217a9" defer></script>
+  </body>
+</html>
