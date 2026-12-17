@@ -1694,20 +1694,25 @@ main {
 
 @media (max-width: 767px) {
   .faculty-accordion {
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .faculty-acc-item {
     flex: 0 0 148px;
     min-width: 148px;
-    height: 260px;
+    height: auto;
+    min-height: 290px;
+  }
+
+  .faculty-acc-collapsed {
+    height: 100%;
   }
 
   .faculty-acc-item.active {
     flex: 0 0 min(88vw, 350px);
     min-width: min(88vw, 350px);
     height: auto;
-    min-height: 260px;
+    min-height: 290px;
   }
 
   .faculty-acc-dots {
