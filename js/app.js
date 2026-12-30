@@ -99,7 +99,7 @@
 
   function initAutoSlidingRow(wrapEl, speed = 34, scrollStep = 280) {
     if (!wrapEl) return;
-    const track = wrapEl.querySelector('.slider-track');
+    const track = wrapEl.querySelector('.slider-track, .faculty-group-row');
     const leftBtn = wrapEl.querySelector('[data-slide="left"]');
     const rightBtn = wrapEl.querySelector('[data-slide="right"]');
     if (!track) return;
