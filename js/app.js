@@ -612,9 +612,9 @@
         .slice(0, 6)
         .map(
           (r) => `
-        <a href="results.html" style="border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:0.65rem 0.5rem;text-align:center;display:block;min-width:0;">
-          <div style="width:48px;height:48px;margin-inline:auto;border-radius:9999px;border:1.5px solid rgba(23,58,100,0.3);background:#eef4fb;display:flex;align-items:center;justify-content:center;">
-            <span class="font-display" style="font-weight:700;font-size:13px;color:#173a64;">${getInitials(r.name)}</span>
+        <a href="results.html" style="border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:0.7rem 0.55rem;text-align:center;display:block;min-width:0;">
+          <div style="width:82px;height:82px;margin-inline:auto;border-radius:0.95rem;border:1.5px solid rgba(23,58,100,0.25);background:linear-gradient(180deg,#eef4fb 0%,#dce7f5 100%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;">
+            ${r.photoUrl ? `<img src="${r.photoUrl}" alt="${r.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;" />` : `<span class="font-display" style="font-weight:700;font-size:18px;color:#173a64;align-self:center;">${getInitials(r.name)}</span>`}
           </div>
           <div class="font-display" style="margin-top:6px;font-size:11px;font-weight:700;color:#111318;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div>
           <div class="font-mono-tech" style="margin-top:2px;font-size:10px;font-weight:700;color:#173a64;">${r.rank}</div>
@@ -666,15 +666,18 @@
       rankTrack.innerHTML = DATA.rankers
         .map(
           (r) => `
-        <div style="width:240px;flex-shrink:0;border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="width:255px;flex-shrink:0;border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <span class="font-mono-tech" style="background:#173a64;color:#ffffff;padding:2px 9px;border-radius:9999px;font-size:11px;font-weight:700;">${r.rank}</span>
-              <span class="font-mono-tech" style="font-size:10px;color:#52525b;">${r.batch}</span>
+            <div style="position:relative;width:100%;height:195px;background:linear-gradient(180deg,#eef4fb 0%,#dce7f5 100%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-top:26px;">
+              ${r.photoUrl ? `<img src="${r.photoUrl}" alt="${r.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;" />` : `<span class="font-display" style="font-weight:700;font-size:32px;color:#173a64;align-self:center;">${getInitials(r.name)}</span>`}
+              <span class="font-mono-tech" style="position:absolute;top:10px;left:10px;background:#173a64;color:#ffffff;padding:3px 10px;border-radius:9999px;font-size:11px;font-weight:700;box-shadow:0 4px 10px rgba(23,58,100,0.22);">${r.rank}</span>
+              <span class="font-mono-tech" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.92);color:#111318;padding:3px 8px;border-radius:9999px;font-size:10px;font-weight:600;">${r.batch}</span>
             </div>
-            <h3 class="font-display" style="margin:0.75rem 0 0;font-size:1.05rem;font-weight:700;color:#111318;">${r.name}</h3>
-            <p class="font-mono-tech" style="margin:2px 0 0;font-size:11px;color:#173a64;font-weight:600;">${r.branch}</p>
-            <p style="margin:0.65rem 0 0;font-size:12.5px;line-height:1.5;color:#52525b;">“${r.quote}”</p>
+            <div style="padding:0.95rem 1.05rem 1.1rem;">
+              <h3 class="font-display" style="margin:0;font-size:1.08rem;font-weight:700;color:#111318;">${r.name}</h3>
+              <p class="font-mono-tech" style="margin:2px 0 0;font-size:11px;color:#173a64;font-weight:600;">${r.branch}</p>
+              <p style="margin:0.55rem 0 0;font-size:12.5px;line-height:1.5;color:#52525b;">“${r.quote}”</p>
+            </div>
           </div>
         </div>`
         )
@@ -879,6 +882,31 @@
     }
   }
 
+  function initScrollReveal() {
+    const targets = document.querySelectorAll('.section-header, .why-detail-card, .faculty-stage, .faculty-detail-panel, .results-photo-card, .form-card');
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    targets.forEach((el, idx) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.transitionDelay = `${Math.min((idx % 3) * 55, 140)}ms`;
+      io.observe(el);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.getAttribute('data-page') || 'home';
     initSharedShell(page);
@@ -888,5 +916,6 @@
     else if (page === 'faqs') initFaqsPage();
     else if (page === 'start') initCounselingForm('iit-jam-counseling-form');
     else if (page === 'thank-you') initThankYouPage();
+    initScrollReveal();
   });
 })();

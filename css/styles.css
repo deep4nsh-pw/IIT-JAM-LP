@@ -2735,3 +2735,61 @@ html {
 @media (min-width: 640px) {
   .faculty-creds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Final UI Polish & Motion */
+.section-header {
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+.section-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #173a64 0%, #1d4ed8 100%);
+}
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23173a64' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.72rem center;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+.btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn:hover { transform: translateY(-1.5px); }
+.btn-primary {
+  background: linear-gradient(135deg, #173a64 0%, #1e4b80 100%);
+  box-shadow: 0 10px 22px -12px rgba(23, 58, 100, 0.55);
+}
+.results-photo-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 14px 30px -20px rgba(23, 58, 100, 0.3);
+}
+.results-photo-card:hover { transform: translateY(-3px); }
+.why-node-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.why-node-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 58, 100, 0.35);
+}
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+}
