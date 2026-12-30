@@ -449,9 +449,10 @@ window.PW_JAM_DATA = {
       title: 'Saakaar, Saakaar PRO & Foundation 2028',
       description: 'Structured live & recorded IIT JAM batches across Physics, Chemistry, Mathematics, and Biotechnology—from 1-year intensive Saakaar to 2-year Saakaar Foundation.',
       nodes: [
-        { title: 'Saakaar 2028 Batches', sub: 'Dedicated tracks for PH, CY, MA, BT & PCM Biotech' },
+        { title: 'Saakaar 2028 Batches', sub: 'Dedicated tracks for Physics, Chemistry, Mathematics, Biotechnology & PCM Biotech' },
         { title: 'Saakaar PRO 2028', sub: 'Includes Khazana, Test Series & 1-on-1 Mentorship' },
         { title: 'Saakaar Foundation 2028', sub: '2-Year early start for B.Sc. 1st/2nd year students' },
+        { title: 'Live + Recorded', sub: 'Revisit every lecture anytime for revision' },
       ],
     },
     {

@@ -180,7 +180,7 @@
 
     if (yearSelect && submitBtn) {
       yearSelect.addEventListener('change', () => {
-        submitBtn.textContent = `Get Free IIT JAM ${yearSelect.value} Roadmap →`;
+        submitBtn.textContent = 'GET FREE IIT JAM NOTES →';
       });
     }
 
@@ -196,21 +196,18 @@
         }
         return;
       }
-      const nameOut = form.querySelector('[data-success-name]');
-      const subjOut = form.querySelector('[data-success-subject]');
-      const phoneOut = form.querySelector('[data-success-phone]');
-      if (nameOut) nameOut.textContent = name;
-      if (subjOut) subjOut.textContent = subjectSelect?.value || 'IIT JAM';
-      if (phoneOut) phoneOut.textContent = phone;
-      if (formBody) formBody.style.display = 'none';
-      if (successBody) successBody.style.display = 'block';
+      const subject = subjectSelect?.value || 'Physics (PH)';
+      const year = yearSelect?.value || '2028';
+      try { sessionStorage.setItem('pw_jam_lead_popup_dismissed', '1'); } catch {}
+      const qs = new URLSearchParams({ name, phone, subject, year });
+      window.location.href = `thank-you.html?${qs.toString()}`;
     });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
         if (phoneCount) phoneCount.textContent = '0/10';
-        if (submitBtn) submitBtn.textContent = 'Get Free IIT JAM 2028 Roadmap →';
+        if (submitBtn) submitBtn.textContent = 'GET FREE IIT JAM NOTES →';
         if (successBody) successBody.style.display = 'none';
         if (formBody) formBody.style.display = 'block';
         if (onDone) onDone();
@@ -320,7 +317,7 @@
                     <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.35rem;">
                       ${v.chapters
                         .map(
-                          (ch) => `<a href="playlists.html?playlist=${pl.id}&video=${v.id}&t=${ch.seconds}" class="chapter-chip"><span style="color:#0f766e;">${ch.timeLabel}</span> ${ch.title}</a>`
+                          (ch) => `<a href="playlists.html?playlist=${pl.id}&video=${v.id}&t=${ch.seconds}" class="chapter-chip"><span style="color:#173a64;">${ch.timeLabel}</span> ${ch.title}</a>`
                         )
                         .join('')}
                     </div>
@@ -337,7 +334,7 @@
                 <img src="https://i.ytimg.com/vi/${first.youtubeVideoId}/hqdefault.jpg" alt="${pl.title}" loading="lazy" decoding="async" class="playlist-thumb" />
                 <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85),rgba(0,0,0,0.15));"></div>
                 <div style="position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2;">
-                  <span class="font-mono-tech" style="background:#0f766e;color:#ffffff;border:1px solid rgba(2,132,199,0.55);padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:700;">${pl.category}</span>
+                  <span class="font-mono-tech" style="background:#173a64;color:#ffffff;border:1px solid rgba(2,132,199,0.55);padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:700;">${pl.category}</span>
                   <span class="font-mono-tech" style="background:rgba(17,19,24,0.92);color:#ffffff;border:1px solid rgba(255,255,255,0.32);padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:600;">${pl.level}</span>
                 </div>
                 <div style="position:absolute;bottom:10px;left:10px;background:rgba(17,19,24,0.92);border:1px solid rgba(255,255,255,0.22);padding:3px 9px;border-radius:6px;font-size:10px;color:#ffffff;font-weight:600;z-index:2;" class="font-mono-tech">
@@ -426,11 +423,11 @@
       const row = EST_TABLE[gl];
       const batch = BATCH_LINKS[sg][st];
       estOut.innerHTML = `
-        <div class="font-mono-tech" style="font-size:10px;font-weight:700;color:#0f766e;text-transform:uppercase;">Recommended Target · ${st}</div>
+        <div class="font-mono-tech" style="font-size:10px;font-weight:700;color:#173a64;text-transform:uppercase;">Recommended Target · ${st}</div>
         <div class="jam-est-stats">
           <div class="jam-est-stat">
             <div class="font-mono-tech" style="font-size:10px;color:#52525b;">TARGET MARKS</div>
-            <div class="font-display" style="font-size:1.25rem;font-weight:700;color:#0f766e;margin-top:2px;">${row.marks[st]}</div>
+            <div class="font-display" style="font-size:1.25rem;font-weight:700;color:#173a64;margin-top:2px;">${row.marks[st]}</div>
           </div>
           <div class="jam-est-stat">
             <div class="font-mono-tech" style="font-size:10px;color:#52525b;">SAFE AIR RANGE</div>
@@ -460,7 +457,7 @@
               <div class="font-mono-tech" style="font-size:10px;color:#71717a;font-weight:700;">${item.num} · ${item.tag}</div>
               <div class="font-display" style="font-size:1rem;font-weight:700;margin-top:2px;color:#111111;">${item.title}</div>
             </div>
-            ${i === whyIdx ? '<span style="color:#0f766e;font-size:12px;">▶</span>' : ''}
+            ${i === whyIdx ? '<span style="color:#173a64;font-size:12px;">▶</span>' : ''}
           </button>`
           )
           .join('');
@@ -476,8 +473,8 @@
         whyDetail.innerHTML = `
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <span class="font-mono-tech" style="font-size:11px;font-weight:700;color:#0f766e;">${item.num} · ${item.tag}</span>
-              <span class="font-mono-tech" style="border:1px solid rgba(15,118,110,0.28);background:#f0fdfa;color:#0f766e;padding:2px 10px;border-radius:9999px;font-size:10px;">IIT JAM + CUET PG</span>
+              <span class="font-mono-tech" style="font-size:11px;font-weight:700;color:#173a64;">${item.num} · ${item.tag}</span>
+              <span class="font-mono-tech" style="border:1px solid rgba(23,58,100,0.28);background:#eef4fb;color:#173a64;padding:2px 10px;border-radius:9999px;font-size:10px;">IIT JAM + CUET PG</span>
             </div>
             <h3 class="font-display" style="margin:0.85rem 0 0;font-size:1.5rem;font-weight:700;color:#111318;">${item.title}</h3>
             <p style="margin:0.6rem 0 0;font-size:14px;line-height:1.6;color:#52525b;">${item.description}</p>
@@ -486,7 +483,7 @@
                 .map(
                   (n, ni) => `
                 <div class="why-node-card">
-                  <span class="font-mono-tech" style="width:22px;height:22px;border-radius:9999px;background:#f0fdfa;color:#0f766e;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${ni + 1}</span>
+                  <span class="font-mono-tech" style="width:22px;height:22px;border-radius:9999px;background:#eef4fb;color:#173a64;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${ni + 1}</span>
                   <div>
                     <div style="font-size:12.5px;font-weight:700;color:#111318;">${n.title}</div>
                     <div style="font-size:11px;color:#52525b;margin-top:2px;">${n.sub}</div>
@@ -504,110 +501,89 @@
     }
     renderWhy();
 
-    // 20 Faculty with Subject Filter + Horizontal Slideshow + Hover Expand
+    // 20 Faculty Overlapping Lineup + Detail Card Below
     const facPills = document.getElementById('faculty-subject-pills');
-    const facWrap = document.getElementById('faculty-accordion');
-    const facDots = document.getElementById('faculty-dots');
+    const facRow = document.getElementById('faculty-group-row');
+    const facDetail = document.getElementById('faculty-detail-panel');
     const facSubjects = ['All', 'Physics', 'Chemistry', 'Mathematics', 'Biotechnology'];
     let activeFacSubj = 'All';
     let activeFac = 0;
+    let facList = DATA.faculty;
+
+    function updateFacultyDetail() {
+      if (!facDetail || !facList.length) return;
+      const f = facList[activeFac] || facList[0];
+      const dots = facList
+        .map(
+          (_, idx) =>
+            `<button type="button" data-fac-dot="${idx}" aria-label="Show faculty ${idx + 1}" style="height:7px;border-radius:9999px;border:none;padding:0;cursor:pointer;transition:width 0.3s ease,background 0.3s ease;width:${idx === activeFac ? '24px' : '7px'};background:${idx === activeFac ? '#173a64' : '#d4d4d8'};"></button>`
+        )
+        .join('');
+      facDetail.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <span class="font-mono-tech" style="background:#173a64;color:#ffffff;padding:4px 12px;border-radius:9999px;font-size:10px;font-weight:700;text-transform:uppercase;">${f.subject}</span>
+          <div style="display:flex;align-items:center;gap:5px;">${dots}</div>
+        </div>
+        <h3 class="font-display" style="margin:0.65rem 0 0;font-size:1.45rem;font-weight:700;color:#111318;">${f.name}</h3>
+        <p class="font-mono-tech" style="margin:0.2rem 0 0;font-size:11px;color:#173a64;font-weight:600;">${f.role}</p>
+        <ul class="faculty-creds-grid">
+          ${f.highlights.map((h) => `<li style="font-size:13px;color:#3f3f46;line-height:1.45;"><span style="color:#173a64;font-weight:700;">•</span> ${h}</li>`).join('')}
+        </ul>`;
+      facDetail.querySelectorAll('[data-fac-dot]').forEach((dot) => {
+        dot.addEventListener('click', () => setActiveFaculty(Number(dot.getAttribute('data-fac-dot')), true));
+      });
+    }
 
     function setActiveFaculty(idx, shouldScroll = false) {
-      if (!facWrap || idx === activeFac) return;
+      if (!facRow || idx === activeFac) return;
       activeFac = idx;
-      facWrap.querySelectorAll('[data-fac-idx]').forEach((el) => {
-        const isAct = Number(el.getAttribute('data-fac-idx')) === activeFac;
-        el.classList.toggle('active', isAct);
-        el.setAttribute('aria-expanded', String(isAct));
+      facRow.querySelectorAll('[data-fac-idx]').forEach((el) => {
+        el.classList.toggle('active', Number(el.getAttribute('data-fac-idx')) === activeFac);
       });
-      if (facDots) {
-        facDots.querySelectorAll('[data-fac-dot]').forEach((dot) => {
-          const isAct = Number(dot.getAttribute('data-fac-dot')) === activeFac;
-          dot.style.width = isAct ? '24px' : '7px';
-          dot.style.background = isAct ? '#0f766e' : '#d4d4d8';
-        });
-      }
+      updateFacultyDetail();
       if (shouldScroll) {
         setTimeout(() => {
-          facWrap.querySelectorAll('[data-fac-idx]')[activeFac]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          facRow.querySelectorAll('[data-fac-idx]')[activeFac]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         }, 60);
       }
     }
 
     function renderFaculty() {
-      const list = activeFacSubj === 'All' ? DATA.faculty : DATA.faculty.filter((f) => f.subject === activeFacSubj);
-      if (activeFac >= list.length) activeFac = 0;
+      facList = activeFacSubj === 'All' ? DATA.faculty : DATA.faculty.filter((f) => f.subject === activeFacSubj);
+      if (activeFac >= facList.length) activeFac = 0;
 
       if (facPills) {
         facPills.innerHTML = facSubjects
-          .map((s) => `<button type="button" class="filter-pill ${s === activeFacSubj ? 'active' : ''}" data-fac-subj="${s}">${s === 'All' ? 'All (20)' : s}</button>`)
+          .map((s) => `<button type="button" class="filter-pill ${s === activeFacSubj ? 'active' : ''}" data-fac-subj="${s}">${s === 'All' ? `All (${DATA.faculty.length})` : s}</button>`)
           .join('');
         facPills.querySelectorAll('[data-fac-subj]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeFacSubj = btn.getAttribute('data-fac-subj');
             activeFac = 0;
             renderFaculty();
-            if (facWrap) facWrap.scrollLeft = 0;
+            if (facRow) facRow.scrollLeft = 0;
           });
         });
       }
 
-      if (!facWrap) return;
-      facWrap.innerHTML = list
-        .map((f, idx) => {
-          const isActive = idx === activeFac;
-          return `
-        <div role="button" tabindex="0" class="faculty-acc-item ${isActive ? 'active' : ''}" data-fac-idx="${idx}" aria-expanded="${isActive}">
-          <div class="faculty-acc-collapsed">
-            <img src="${f.photoUrl}" alt="${f.name}" loading="lazy" decoding="async" />
-            <div class="faculty-acc-collapsed-label">
-              <div class="faculty-acc-collapsed-name">${f.name}</div>
-              <div class="faculty-acc-collapsed-sub">${f.subject}</div>
-            </div>
-          </div>
-          <div class="faculty-acc-expanded">
-            <div class="faculty-acc-info">
-              <div style="display:inline-flex;align-self:flex-start;background:#0f766e;color:#ffffff;padding:3px 11px;border-radius:9999px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;" class="font-mono-tech">
-                ${f.subject}
-              </div>
-              <h3 class="font-display" style="margin:0.6rem 0 0;font-size:1.55rem;font-weight:700;line-height:1.15;color:#111318;">${f.name}</h3>
-              <p class="font-mono-tech" style="margin:0.3rem 0 0;font-size:11px;color:#0f766e;font-weight:600;">${f.role}</p>
-              <ul style="margin:0.7rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.35rem;font-size:12.5px;color:#3f3f46;line-height:1.45;">
-                ${f.highlights.map((b) => `<li style="display:flex;gap:0.45rem;"><span style="color:#0284c7;font-weight:700;">•</span><span>${b}</span></li>`).join('')}
-              </ul>
-            </div>
-            <div class="faculty-acc-portrait">
-              <img src="${f.photoUrl}" alt="${f.name}" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>`;
-        })
+      if (!facRow) return;
+      facRow.innerHTML = facList
+        .map(
+          (f, idx) =>
+            `<button type="button" class="faculty-portrait-btn ${idx === activeFac ? 'active' : ''}" data-fac-idx="${idx}" aria-label="${f.name}"><img src="${f.photoUrl}" alt="${f.name}" loading="lazy" decoding="async" /></button>`
+        )
         .join('');
 
-      if (facDots) {
-        facDots.innerHTML = list
-          .map(
-            (_, idx) => `
-          <button type="button" data-fac-dot="${idx}" aria-label="Show faculty ${idx + 1}"
-            style="height:7px;border-radius:9999px;border:none;padding:0;cursor:pointer;transition:width 0.3s ease,background 0.3s ease;width:${idx === activeFac ? '24px' : '7px'};background:${idx === activeFac ? '#0f766e' : '#d4d4d8'};"></button>`
-          )
-          .join('');
-        facDots.querySelectorAll('[data-fac-dot]').forEach((dot) => {
-          dot.addEventListener('click', () => {
-            setActiveFaculty(Number(dot.getAttribute('data-fac-dot')), true);
-          });
-        });
-      }
-
-      facWrap.querySelectorAll('[data-fac-idx]').forEach((card) => {
-        const idx = Number(card.getAttribute('data-fac-idx'));
-        card.addEventListener('mouseenter', () => setActiveFaculty(idx, false));
-        card.addEventListener('focusin', () => setActiveFaculty(idx, false));
-        card.addEventListener('click', () => setActiveFaculty(idx, window.innerWidth < 1024));
+      facRow.querySelectorAll('[data-fac-idx]').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-fac-idx'));
+        btn.addEventListener('mouseenter', () => setActiveFaculty(idx, false));
+        btn.addEventListener('focusin', () => setActiveFaculty(idx, false));
+        btn.addEventListener('click', () => setActiveFaculty(idx, window.innerWidth < 1024));
       });
+      updateFacultyDetail();
     }
     renderFaculty();
-    initAutoSlidingRow(document.getElementById('faculty-slider-wrap'), 44, 340);
+    initAutoSlidingRow(document.getElementById('faculty-slider-wrap'), 38, 280);
 
     // Home Result Photo Crossfade
     const homeResBg = document.getElementById('home-result-photo-bg');
@@ -637,29 +613,38 @@
         .map(
           (r) => `
         <a href="results.html" style="border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:0.65rem 0.5rem;text-align:center;display:block;min-width:0;">
-          <div style="width:48px;height:48px;margin-inline:auto;border-radius:9999px;border:1.5px solid rgba(15,118,110,0.3);background:#f0fdfa;display:flex;align-items:center;justify-content:center;">
-            <span class="font-display" style="font-weight:700;font-size:13px;color:#0f766e;">${getInitials(r.name)}</span>
+          <div style="width:48px;height:48px;margin-inline:auto;border-radius:9999px;border:1.5px solid rgba(23,58,100,0.3);background:#eef4fb;display:flex;align-items:center;justify-content:center;">
+            <span class="font-display" style="font-weight:700;font-size:13px;color:#173a64;">${getInitials(r.name)}</span>
           </div>
           <div class="font-display" style="margin-top:6px;font-size:11px;font-weight:700;color:#111318;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div>
-          <div class="font-mono-tech" style="margin-top:2px;font-size:10px;font-weight:700;color:#0f766e;">${r.rank}</div>
+          <div class="font-mono-tech" style="margin-top:2px;font-size:10px;font-weight:700;color:#173a64;">${r.rank}</div>
           <div style="margin-top:1px;font-size:10px;color:#52525b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.branch}</div>
         </a>`
         )
         .join('');
     }
 
-    // Community Channels (display-only, no YouTube redirection)
+    // Community Channels (YouTube + Instagram handles with icons)
     const chanList = document.getElementById('community-channels-list');
     if (chanList) {
-      chanList.innerHTML = DATA.channels
+      const ytSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+      const igSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c026d3" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#c026d3"/></svg>';
+      const rows = DATA.channels.map((ch) => ({ icon: ytSvg, name: ch.name, handle: ch.handle, badge: ch.subs }));
+      if (DATA.instagram) {
+        rows.push({ icon: igSvg, name: 'PW IIT JAM Official Instagram', handle: DATA.instagram.handle, badge: `${DATA.instagram.followers} Followers` });
+      }
+      chanList.innerHTML = rows
         .map(
           (ch) => `
         <div class="channel-row" style="cursor:default;">
-          <div style="min-width:0;">
-            <div style="font-size:13px;font-weight:700;color:#111111;">${ch.name}</div>
-            <div class="font-mono-tech" style="font-size:11px;color:#52525b;">${ch.handle}</div>
+          <div style="display:flex;align-items:center;gap:0.75rem;min-width:0;">
+            <span style="flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;">${ch.icon}</span>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;color:#111111;">${ch.name}</div>
+              <div class="font-mono-tech" style="font-size:11px;color:#52525b;">${ch.handle}</div>
+            </div>
           </div>
-          <span class="font-mono-tech" style="font-size:11px;font-weight:700;color:#0f766e;">${ch.subs}</span>
+          <span class="font-mono-tech" style="font-size:11px;font-weight:700;color:#173a64;">${ch.badge}</span>
         </div>`
         )
         .join('');
@@ -684,11 +669,11 @@
         <div style="width:240px;flex-shrink:0;border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <span class="font-mono-tech" style="background:#0f766e;color:#ffffff;padding:2px 9px;border-radius:9999px;font-size:11px;font-weight:700;">${r.rank}</span>
+              <span class="font-mono-tech" style="background:#173a64;color:#ffffff;padding:2px 9px;border-radius:9999px;font-size:11px;font-weight:700;">${r.rank}</span>
               <span class="font-mono-tech" style="font-size:10px;color:#52525b;">${r.batch}</span>
             </div>
             <h3 class="font-display" style="margin:0.75rem 0 0;font-size:1.05rem;font-weight:700;color:#111318;">${r.name}</h3>
-            <p class="font-mono-tech" style="margin:2px 0 0;font-size:11px;color:#0f766e;font-weight:600;">${r.branch}</p>
+            <p class="font-mono-tech" style="margin:2px 0 0;font-size:11px;color:#173a64;font-weight:600;">${r.branch}</p>
             <p style="margin:0.65rem 0 0;font-size:12.5px;line-height:1.5;color:#52525b;">“${r.quote}”</p>
           </div>
         </div>`
@@ -710,13 +695,13 @@
       if (playerTitle) playerTitle.textContent = activeVid.title;
       if (playerDesc) playerDesc.textContent = activeVid.description;
       if (playerMeta) {
-        playerMeta.innerHTML = `${activeVid.channelName} · ${activeVid.tag} · <a href="https://www.youtube.com/watch?v=${activeVid.youtubeVideoId}" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;text-decoration:underline;">Watch on YouTube ↗</a>`;
+        playerMeta.innerHTML = `${activeVid.channelName} · ${activeVid.tag} · <a href="https://www.youtube.com/watch?v=${activeVid.youtubeVideoId}" target="_blank" rel="noopener noreferrer" style="color:#173a64;font-weight:700;text-decoration:underline;">Watch on YouTube ↗</a>`;
       }
       if (vidGrid) {
         vidGrid.innerHTML = resVideos
           .map(
             (v) => `
-          <button type="button" data-res-vid="${v.id}" style="width:min(78vw,255px);flex-shrink:0;text-align:left;overflow:hidden;border-radius:1rem;border:1.5px solid ${v.id === activeVid.id ? '#0f766e' : '#e4e4e7'};background:#ffffff;padding:0;color:#111111;display:flex;flex-direction:column;justify-content:space-between;">
+          <button type="button" data-res-vid="${v.id}" style="width:min(78vw,255px);flex-shrink:0;text-align:left;overflow:hidden;border-radius:1rem;border:1.5px solid ${v.id === activeVid.id ? '#173a64' : '#e4e4e7'};background:#ffffff;padding:0;color:#111111;display:flex;flex-direction:column;justify-content:space-between;">
             <div style="position:relative;aspect-ratio:16/9;background:#111111;width:100%;">
               <img src="https://i.ytimg.com/vi/${v.youtubeVideoId}/hqdefault.jpg" alt="${v.title}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
             </div>
@@ -745,7 +730,7 @@
           (s) => `
         <div style="width:min(82vw,340px);flex-shrink:0;border:1px solid #e4e4e7;background:#f8f9fa;border-radius:1rem;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <span class="font-mono-tech" style="display:inline-block;border:1px solid rgba(15,118,110,0.28);background:#f0fdfa;color:#0f766e;padding:2px 10px;border-radius:9999px;font-size:11px;">${s.highlight}</span>
+            <span class="font-mono-tech" style="display:inline-block;border:1px solid rgba(23,58,100,0.28);background:#eef4fb;color:#173a64;padding:2px 10px;border-radius:9999px;font-size:11px;">${s.highlight}</span>
             <p style="margin:0.85rem 0 0;font-size:13.5px;line-height:1.65;color:#3f3f46;">“${s.quote}”</p>
           </div>
           <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid #e4e4e7;">
@@ -789,11 +774,11 @@
       if (iframe) mountYoutubePlayer(iframe, activeVid.youtubeVideoId, startSec);
       if (vidTitle) vidTitle.textContent = activeVid.title;
       if (vidMeta) {
-        vidMeta.innerHTML = `${activePl.channelName} · ${activeVid.instructor} · ${activeVid.duration} · <a href="https://www.youtube.com/watch?v=${activeVid.youtubeVideoId}" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;text-decoration:underline;">Watch on YouTube ↗</a>`;
+        vidMeta.innerHTML = `${activePl.channelName} · ${activeVid.instructor} · ${activeVid.duration} · <a href="https://www.youtube.com/watch?v=${activeVid.youtubeVideoId}" target="_blank" rel="noopener noreferrer" style="color:#173a64;font-weight:700;text-decoration:underline;">Watch on YouTube ↗</a>`;
       }
       if (chaptersBox) {
         chaptersBox.innerHTML = activeVid.chapters
-          .map((ch) => `<button type="button" class="chapter-chip" data-seek="${ch.seconds}"><span style="color:#0f766e;">${ch.timeLabel}</span> ${ch.title}</button>`)
+          .map((ch) => `<button type="button" class="chapter-chip" data-seek="${ch.seconds}"><span style="color:#173a64;">${ch.timeLabel}</span> ${ch.title}</button>`)
           .join('');
         chaptersBox.querySelectorAll('[data-seek]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -806,7 +791,7 @@
         listBox.innerHTML = activePl.videos
           .map(
             (v, idx) => `
-          <button type="button" data-vid="${v.id}" style="width:100%;text-align:left;padding:0.75rem;border-radius:0.75rem;border:1px solid ${v.id === activeVid.id ? '#0f766e' : '#111111'};background:${v.id === activeVid.id ? '#f0fdfa' : '#f8f9fa'};color:#111111;">
+          <button type="button" data-vid="${v.id}" style="width:100%;text-align:left;padding:0.75rem;border-radius:0.75rem;border:1px solid ${v.id === activeVid.id ? '#173a64' : '#111111'};background:${v.id === activeVid.id ? '#eef4fb' : '#f8f9fa'};color:#111111;">
             <div class="font-mono-tech" style="font-size:10px;color:#71717a;">Lecture ${idx + 1} · ${v.duration}</div>
             <div style="font-size:13px;font-weight:600;margin-top:3px;">${v.title}</div>
           </button>`
@@ -849,10 +834,10 @@
           .map((f) => {
             const isOpen = openId === f.id;
             return `
-            <div style="border-radius:1rem;border:1px solid ${isOpen ? '#0f766e' : '#111111'};background:#ffffff;overflow:hidden;">
+            <div style="border-radius:1rem;border:1px solid ${isOpen ? '#173a64' : '#111111'};background:#ffffff;overflow:hidden;">
               <button type="button" data-faq-id="${f.id}" style="width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.25rem;text-align:left;background:transparent;border:none;color:#111111;">
                 <div>
-                  <span style="display:inline-block;border:1px solid rgba(15,118,110,0.28);background:#f0fdfa;color:#0f766e;padding:2px 10px;border-radius:9999px;font-size:11px;margin-bottom:6px;">${f.category}</span>
+                  <span style="display:inline-block;border:1px solid rgba(23,58,100,0.28);background:#eef4fb;color:#173a64;padding:2px 10px;border-radius:9999px;font-size:11px;margin-bottom:6px;">${f.category}</span>
                   <h2 class="font-display" style="margin:0;font-size:1.05rem;font-weight:600;">${f.question}</h2>
                 </div>
                 <span style="color:#71717a;font-size:14px;">${isOpen ? '▲' : '▼'}</span>
@@ -873,6 +858,27 @@
     renderFaqs();
   }
 
+  function initThankYouPage() {
+    const p = new URLSearchParams(window.location.search);
+    const name = p.get('name');
+    const subject = p.get('subject');
+    const year = p.get('year');
+    if (name) {
+      const s = document.getElementById('ty-name-span');
+      if (s) s.textContent = `, ${name}`;
+    }
+    const pills = document.getElementById('ty-meta-pills');
+    if (pills) {
+      pills.textContent = '';
+      [subject ? `Stream: ${subject}` : null, year ? `Target: IIT JAM ${year}` : null].filter(Boolean).forEach((t) => {
+        const sp = document.createElement('span');
+        sp.className = 'filter-pill active';
+        sp.textContent = t;
+        pills.appendChild(sp);
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.getAttribute('data-page') || 'home';
     initSharedShell(page);
@@ -881,5 +887,6 @@
     else if (page === 'playlists') initPlaylistsPage();
     else if (page === 'faqs') initFaqsPage();
     else if (page === 'start') initCounselingForm('iit-jam-counseling-form');
+    else if (page === 'thank-you') initThankYouPage();
   });
 })();
