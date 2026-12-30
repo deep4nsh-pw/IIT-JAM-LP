@@ -86,9 +86,13 @@
         if (e.key === 'Escape' && popup.classList.contains('open')) closePopup();
       });
 
-      let dismissed = false;
-      try { dismissed = sessionStorage.getItem(KEY) === '1'; } catch {}
-      if (!dismissed) window.setTimeout(() => popup.classList.add('open'), 20000);
+      [10000, 30000, 90000].forEach((ms) => {
+        window.setTimeout(() => {
+          let submitted = false;
+          try { submitted = sessionStorage.getItem('pw_jam_lead_popup_dismissed') === '1'; } catch {}
+          if (!submitted && !popup.classList.contains('open')) popup.classList.add('open');
+        }, ms);
+      });
       initCounselingForm(popup.querySelector('form'), closePopup);
     }
   }
@@ -495,7 +499,7 @@
           </div>
           <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e4e4e7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
             <span class="font-mono-tech" style="font-size:11px;color:#52525b;">PW IIT JAM · Saakaar 2028 Ecosystem</span>
-            <a href="start.html" class="btn btn-primary btn-sm">Talk to IIT JAM Counselor →</a>
+            <a href="#jam-counseling-section" class="btn btn-primary btn-sm">Get Free IIT JAM Notes →</a>
           </div>`;
       }
     }
@@ -612,8 +616,8 @@
         .slice(0, 6)
         .map(
           (r) => `
-        <a href="results.html" style="border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:0.7rem 0.55rem;text-align:center;display:block;min-width:0;">
-          <div style="width:82px;height:82px;margin-inline:auto;border-radius:0.95rem;border:1.5px solid rgba(23,58,100,0.25);background:linear-gradient(180deg,#eef4fb 0%,#dce7f5 100%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;">
+        <a href="results.html" style="border:1px solid #e4e4e7;background:#ffffff;border-radius:1rem;padding:0.55rem 0.45rem;text-align:center;display:block;min-width:0;">
+          <div style="width:100%;aspect-ratio:1/1;margin-inline:auto;border-radius:0.75rem;border:1.5px solid rgba(23,58,100,0.25);background:linear-gradient(180deg,#eef4fb 0%,#dce7f5 100%);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;">
             ${r.photoUrl ? `<img src="${r.photoUrl}" alt="${r.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;object-position:bottom center;" />` : `<span class="font-display" style="font-weight:700;font-size:18px;color:#173a64;align-self:center;">${getInitials(r.name)}</span>`}
           </div>
           <div class="font-display" style="margin-top:6px;font-size:11px;font-weight:700;color:#111318;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div>
